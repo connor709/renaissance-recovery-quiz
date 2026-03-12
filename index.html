@@ -77,8 +77,10 @@ ul { list-style: none; }
 /* ===== HERO ===== */
 .hero {
   margin-top: 70px;
-  background: linear-gradient(135deg, var(--dark-navy) 0%, var(--navy) 50%, var(--medium-blue) 100%);
-  padding: 80px 0 60px;
+  background: linear-gradient(135deg, rgba(31,81,113,0.88) 0%, rgba(24,90,125,0.82) 50%, rgba(76,148,196,0.75) 100%),
+    url('https://www.renaissancerecovery.com/wp-content/uploads/2026/02/7-2623-Pennington-Ave-007-1.webp') center/cover no-repeat;
+  background-attachment: fixed;
+  padding: 90px 0 70px;
   color: var(--white);
   text-align: center;
   position: relative;
@@ -87,7 +89,7 @@ ul { list-style: none; }
 .hero::before {
   content: '';
   position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-  background: radial-gradient(ellipse at 30% 50%, rgba(76,148,196,0.2) 0%, transparent 70%);
+  background: radial-gradient(ellipse at 30% 50%, rgba(76,148,196,0.15) 0%, transparent 70%);
 }
 .hero .container { position: relative; z-index: 1; }
 .hero h1 {
@@ -191,6 +193,38 @@ ul { list-style: none; }
 .program-card h3 { font-size: 1.15rem; color: var(--navy); margin-bottom: 6px; }
 .program-duration { font-size: 0.85rem; color: var(--light-orange); font-weight: 500; margin-bottom: 10px; }
 .program-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+
+/* ===== FACILITY GALLERY ===== */
+.facility-gallery { padding: 70px 0; background: var(--light-bg); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 260px 260px;
+  gap: 16px;
+}
+.gallery-item {
+  position: relative; overflow: hidden; border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+.gallery-item-tall { grid-row: span 2; }
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(31,81,113,0.85));
+  padding: 32px 20px 16px;
+  color: var(--white); font-size: 0.9rem; font-weight: 500;
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.gallery-item:hover .gallery-label { opacity: 1; }
+@media(max-width:768px) {
+  .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .gallery-item-tall { grid-row: span 1; }
+  .gallery-item img { height: 220px; }
+}
 
 /* ===== REVIEWS ===== */
 .reviews {
@@ -312,7 +346,8 @@ ul { list-style: none; }
 .results-section.active { display: block; }
 
 .result-hero {
-  background: linear-gradient(135deg, var(--dark-navy), var(--navy));
+  background: linear-gradient(135deg, rgba(31,81,113,0.9), rgba(24,90,125,0.85)),
+    url('https://www.renaissancerecovery.com/wp-content/uploads/2026/02/66-2623-Pennington-Ave-066-1.webp') center/cover no-repeat;
   padding: 60px 0 50px; color: var(--white); text-align: center;
 }
 .result-icon {
@@ -618,6 +653,36 @@ ul { list-style: none; }
           <h3>Sober Living</h3>
           <div class="program-duration">Flexible Duration &bull; Community</div>
           <p>Supportive, structured living environment to practice recovery skills in real life. Join a vibrant sober community with group activities and peer support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACILITY GALLERY -->
+  <section class="facility-gallery">
+    <div class="container">
+      <h2 class="section-title">Our Treatment Facilities</h2>
+      <p class="section-sub">Comfortable, home-like environments designed to support your healing — just minutes from the beach.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item gallery-item-tall">
+          <img src="https://www.renaissancerecovery.com/wp-content/uploads/2026/02/7-2623-Pennington-Ave-007-1.webp" alt="Renaissance Recovery facility exterior" loading="lazy">
+          <div class="gallery-label">Residential Treatment Home</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://www.renaissancerecovery.com/wp-content/uploads/2026/02/24-2623-Pennington-Ave-024.webp" alt="Renaissance Recovery interior living space" loading="lazy">
+          <div class="gallery-label">Community Living Space</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://www.renaissancerecovery.com/wp-content/uploads/2026/02/66-2623-Pennington-Ave-066-1.webp" alt="Renaissance Recovery outdoor area" loading="lazy">
+          <div class="gallery-label">Outdoor Recovery Area</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://www.renaissancerecovery.com/wp-content/uploads/2026/02/004_TPP_LangstonGroup_5772VenturiDr-min.webp" alt="Renaissance Recovery facility" loading="lazy">
+          <div class="gallery-label">Treatment Program Facility</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://www.renaissancerecovery.com/wp-content/uploads/2026/02/Copy-of-CaliWorkTripSeptember2023-077-scaled-min.webp" alt="Renaissance Recovery team activities" loading="lazy">
+          <div class="gallery-label">Beach & Outdoor Activities</div>
         </div>
       </div>
     </div>
